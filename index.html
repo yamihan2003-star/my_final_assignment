@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home | Student Site</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <p class="site-title">YAMIN <span class="dot">.</span>dev</p>
+    <p class="site-tagline">Computer Science &middot; Ritsumeikan University</p>
+  </div>
+</header>
+
+<nav class="site-nav">
+  <ul>
+    <li><a href="index.html" class="active">HOME</a></li>
+    <li><a href="portfolio.html">PORTFOLIO</a></li>
+    <li><a href="trivia.html">TRIVIA</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <aside class="sidebar-left">
+    <h3>Useful Links</h3>
+    <ul>
+      <li><a href="https://pynative.com" target="_blank" rel="noopener">PyNative</a></li>
+      <li><a href="https://www.w3schools.com" target="_blank" rel="noopener">W3Schools</a></li>
+      <li><a href="https://www.codecademy.com" target="_blank" rel="noopener">Codecademy</a></li>
+      <li><a href="https://www.freecodecamp.org" target="_blank" rel="noopener">freeCodeCamp</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+
+    <pre>
+~/about $ whoami
+YAMIN — 1st year Computer Science student
+
+~/about $ skills
+Web development, UI design, and building small tools that solve real problems
+</pre>
+
+    <h1>Welcome to my site</h1>
+    <p>
+      I'm a Computer Science student at Ritsumeikan University. This site was built from
+      scratch with HTML, CSS, and JavaScript as part of a web development assignment. 
+    </p>
+
+    <h2>What I'm into</h2>
+    <p>
+      Right now I'm most interested in reading books. I want to improve my reading skills and want to understand the long text in a short amount of time and widen my scope.
+    </p>
+
+    <h2>Goal at My uni(Ritsumeikan)</h2>
+    <p>
+      My goal is to make friends and find what I really wnat to do in my life. 
+    </p>
+
+    <h2>A bit of me</h2>
+    <p>
+      Outside of tech, I enjoy baking, cooking food, singing and watching movies.
+    </p>
+
+    <!-- Updated Image Section -->
+    <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=800&auto=format&fit=crop"
+         alt="Open technical textbook about coding"
+         style="border-radius:10px; margin-top:16px; width:400px; object-fit:cover;">
+    
+    <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?q=80&w=800&auto=format&fit=crop"
+         alt="Close-up of pages in a computer science book"
+         style="border-radius:10px; margin-top:16px; width:400px; object-fit:cover;">
+
+  </main>
+
+  <aside class="sidebar-right">
+    <h3>Contact Me</h3>
+    <form class="contact-form" id="contact-form" novalidate>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Your name">
+      <div class="error-text" id="name-error"></div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com">
+      <div class="error-text" id="email-error"></div>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" placeholder="Say hello..."></textarea>
+      <div class="error-text" id="message-error"></div>
+
+      <button type="submit">Send</button>
+      <div class="form-status" id="form-status"></div>
+    </form>
+  </aside>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 &middot; Site created July 2026</span>
+    <span>
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

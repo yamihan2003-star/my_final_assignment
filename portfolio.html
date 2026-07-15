@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Student Site</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <p class="site-title">YAMIN HAN<span class="dot">.</span>dev</p>
+    <p class="site-tagline">Computer Science &middot; Ritsumeikan University</p>
+  </div>
+</header>
+
+<nav class="site-nav">
+  <ul>
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="portfolio.html" class="active">PORTFOLIO</a></li>
+    <li><a href="trivia.html">TRIVIA</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <aside class="sidebar-left">
+    <h3>Useful Links</h3>
+    <ul>
+      <li><a href="https://pynative.com" target="_blank" rel="noopener">PyNative</a></li>
+      <li><a href="https://www.w3schools.com" target="_blank" rel="noopener">W3Schools</a></li>
+      <li><a href="https://www.codecademy.com" target="_blank" rel="noopener">Codecademy</a></li>
+      <li><a href="https://www.freecodecamp.org" target="_blank" rel="noopener">freeCodeCamp</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <h1>Portfolio</h1>
+    <p>This is my journey</p>
+
+    <table class="portfolio-table">
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td>Cultural Exchange Program </td>
+          <td>Cultural Exchange program in Japan</td>
+          <td>Jul 2025</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td>Cooking class</td>
+          <td>Cook Chinese, Korean, Japanese and Burmese food</td>
+          <td>Feb 2023</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td>Essay Competition</td>
+          <td>Writing essay about the sunset</td>
+          <td>May 2022</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <aside class="sidebar-right">
+    <h3>Contact Me</h3>
+    <form class="contact-form" id="contact-form" novalidate>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Your name">
+      <div class="error-text" id="name-error"></div>
+
+      <label for="email">Email</label>
+      <input type="text" id="email" name="email" placeholder="you@example.com">
+      <div class="error-text" id="email-error"></div>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" placeholder="Say hello..."></textarea>
+      <div class="error-text" id="message-error"></div>
+
+      <button type="submit">Send</button>
+      <div class="form-status" id="form-status"></div>
+    </form>
+  </aside>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>&copy; 2026 &middot; Site created July 2026</span>
+    <span>
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

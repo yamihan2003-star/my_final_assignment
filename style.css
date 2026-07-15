@@ -1,0 +1,472 @@
+/* =========================================================
+   Ritsumeikan Student Site — style.css
+   Palette:  bg #F5F9FC | surface #FFFFFF | surface-alt #EAF2F8
+             primary #3E6E9E | primary-dark #2C5378
+             accent #6FAECF | signature #E3B23C | text #1F2D3A
+   Type:     Display  -> 'Space Grotesk'
+             Body     -> 'Inter'
+             Mono/UI  -> 'IBM Plex Mono'
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #F5F9FC;
+  --surface: #FFFFFF;
+  --surface-alt: #EAF2F8;
+  --primary: #3E6E9E;
+  --primary-dark: #2C5378;
+  --accent: #6FAECF;
+  --signature: #E3B23C;
+  --text: #1F2D3A;
+  --text-muted: #5B7185;
+  --border: #D3E3EE;
+  --danger: #C0564B;
+  --success: #3E8E63;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --radius: 10px;
+  --shadow: 0 2px 10px rgba(46, 90, 130, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+a { color: var(--primary); text-decoration: none; }
+
+img { max-width: 100%; display: block; }
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Page Grid (6 sections) ---------- */
+.page {
+  display: grid;
+  grid-template-columns: 220px 1fr 260px;
+  grid-template-areas:
+    "sidebar-left main sidebar-right";
+  gap: 24px;
+  max-width: 1180px;
+  margin: 24px auto 0;
+  padding: 0 24px 48px;
+}
+
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "main"
+      "sidebar-left"
+      "sidebar-right";
+  }
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--primary-dark);
+  color: #fff;
+  padding: 22px 0;
+}
+
+.site-header .container {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.site-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  color: #fff;
+  margin: 0;
+}
+
+.site-title .dot { color: var(--signature); }
+
+.site-tagline {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: #BFD9EC;
+}
+
+/* ---------- Nav bar ---------- */
+.site-nav {
+  background: var(--primary);
+}
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.site-nav a {
+  display: inline-block;
+  color: #EAF2F8;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  padding: 14px 18px;
+  position: relative;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 8px;
+  height: 2px;
+  background: var(--signature);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.site-nav a:hover::after,
+.site-nav a.active::after {
+  transform: scaleX(1);
+}
+
+.site-nav a.active { color: #fff; font-weight: 500; }
+
+/* ---------- Sidebars ---------- */
+.sidebar-left, .sidebar-right {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  align-self: start;
+  box-shadow: var(--shadow);
+}
+
+.sidebar-left { grid-area: sidebar-left; }
+.sidebar-right { grid-area: sidebar-right; }
+
+.sidebar-left h3, .sidebar-right h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  margin: 0 0 12px;
+  color: var(--primary-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sidebar-left ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-left a {
+  font-size: 0.92rem;
+  color: var(--text);
+  border-left: 2px solid var(--border);
+  padding-left: 10px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.sidebar-left a:hover {
+  color: var(--primary);
+  border-left-color: var(--accent);
+}
+
+/* ---------- Main content ---------- */
+.main-content {
+  grid-area: main;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+}
+
+.main-content h1 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  margin-top: 0;
+}
+
+.main-content h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--primary-dark);
+}
+
+/* ---------- Terminal hero (signature element) ---------- */
+.terminal {
+  background: var(--primary-dark);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+}
+
+.terminal-bar {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #23445F;
+}
+
+.terminal-bar span {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #6FAECF;
+  opacity: 0.6;
+}
+
+.terminal-body {
+  font-family: var(--font-mono);
+  color: #D7EAF7;
+  padding: 20px 22px 26px;
+  font-size: 0.95rem;
+}
+
+.terminal-body .prompt { color: var(--signature); }
+.terminal-body .line { margin: 0 0 6px; }
+
+.cursor {
+  display: inline-block;
+  width: 8px; height: 1em;
+  background: var(--signature);
+  vertical-align: text-bottom;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--primary-dark);
+  color: #BFD9EC;
+  padding: 22px 0;
+  margin-top: 32px;
+  font-size: 0.88rem;
+}
+
+.site-footer .container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.site-footer a { color: #EAF2F8; margin-left: 14px; }
+.site-footer a:hover { color: var(--signature); }
+
+/* ---------- Portfolio table ---------- */
+.portfolio-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  font-size: 0.95rem;
+}
+
+.portfolio-table th {
+  background: var(--primary);
+  color: #fff;
+  text-align: left;
+  padding: 10px 14px;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.portfolio-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.portfolio-table tr:nth-child(even) td { background: var(--surface-alt); }
+
+.portfolio-table td.num {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+/* ---------- Contact form ---------- */
+.contact-form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin: 14px 0 4px;
+  color: var(--text-muted);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(111, 174, 207, 0.25);
+}
+
+.contact-form textarea { min-height: 80px; resize: vertical; }
+
+.error-text {
+  color: var(--danger);
+  font-size: 0.78rem;
+  min-height: 1em;
+  margin-top: 3px;
+}
+
+.contact-form button {
+  margin-top: 16px;
+  width: 100%;
+  padding: 10px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.contact-form button:hover { background: var(--primary-dark); }
+
+.form-status {
+  margin-top: 12px;
+  font-size: 0.85rem;
+}
+
+.form-status.success { color: var(--success); }
+.form-status.error { color: var(--danger); }
+
+/* ---------- Trivia / BMI calculator ---------- */
+.calc-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-top: 12px;
+}
+
+.calc-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.calc-field { flex: 1; min-width: 140px; }
+
+.calc-field label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.calc-field input {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+}
+
+.calc-btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.calc-btn:hover { background: var(--primary-dark); }
+
+.calc-result {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  font-family: var(--font-mono);
+  display: none;
+}
+
+.calc-result.show { display: block; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.badge.Underweight { background: #DDEBF7; color: var(--primary-dark); }
+.badge.Normal { background: #DEF2E4; color: var(--success); }
+.badge.Overweight { background: #FBEBD8; color: #A56A2A; }
+.badge.Obese { background: #F6DCD8; color: var(--danger); }
+
+.trivia-mini {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.trivia-mini .options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.trivia-mini button.opt {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+.trivia-mini button.opt:hover { border-color: var(--accent); }
+.trivia-mini button.opt.correct { background: #DEF2E4; border-color: var(--success); }
+.trivia-mini button.opt.wrong { background: #F6DCD8; border-color: var(--danger); }
+
+.trivia-feedback { margin-top: 10px; font-size: 0.9rem; min-height: 1.2em; }
